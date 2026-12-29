@@ -1,0 +1,132 @@
+{
+  "name": "Lumino 2.6",
+  "scopeName": "source.lumino",
+  "patterns": [
+    {
+      "name": "comment.block.lum",
+      "begin": "\\^",
+      "end": "\\^"
+    },
+    {
+      "name": "string.quoted.double.lum",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "meta.interpolation.lum",
+          "begin": "\\\\f\\{",
+          "end": "\\}",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.begin.lum"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.end.lum"
+            }
+          },
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "name": "constant.character.escape.lum",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.lum",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "name": "meta.interpolation.lum",
+          "begin": "\\\\f\\{",
+          "end": "\\}",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.begin.lum"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.end.lum"
+            }
+          },
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "name": "constant.character.escape.lum",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "entity.name.namespace.lum",
+      "match": "//\\s*[A-Za-z_]\\w*(?:\\s*:\\s*[A-Za-z_]\\w*)?(?:\\s*,\\s*[A-Za-z_]\\w*(?:\\s*:\\s*[A-Za-z_]\\w*)?)*\\s*//|#[A-Za-z_]\\w*#|#\\[\\s*[A-Za-z_]\\w*(?:\\s*,\\s*[A-Za-z_]\\w*)*\\s*\\]#"
+    },
+    {
+      "name": "storage.type.declaration.lum",
+      "match": "\\b(?:list|dict|tuple|set)(?=\\s+[A-Za-z_]\\w*)"
+    },
+    {
+      "match": "\\b(function|class)\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.lum"
+        },
+        "2": {
+          "name": "entity.name.function.lum"
+        }
+      }
+    },
+    {
+      "name": "support.module.lum",
+      "match": "\\b(Console|pkgExtension|multitasks|systcm)\\b"
+    },
+    {
+      "name": "keyword.control.lum",
+      "match": "\\b(addm|as|from|use|load|var|dynamique|function|if|else|while|for|in|break|continue|pass|return|try|except|finally|default|switch|case|raise|assert|exit|enum|lambda|extends|class|self|super)\\b"
+    },
+    {
+      "name": "keyword.operator.logical.lum",
+      "match": "\\b(AND|OR|NOT)\\b"
+    },
+    {
+      "name": "keyword.operator.bitwise.lum",
+      "match": "\\b(BAND|BOR|XOR|BNOT|LSHIFT|RSHIFT)\\b"
+    },
+    {
+      "name": "constant.language.lum",
+      "match": "\\b(TRUE|FALSE|VOID|NULL)\\b"
+    },
+    {
+      "name": "storage.type.lum",
+      "match": "\\b(int|float|string|str|bool|lst|dct|void|any|tmp|global|const|byte|bytes|char|tuple|set|complex)\\b"
+    },
+    {
+      "name": "constant.numeric.lum",
+      "match": "\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b"
+    },
+    {
+      "name": "entity.name.function.lum",
+      "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()"
+    },
+    {
+      "name": "keyword.operator.comparison.lum",
+      "match": "<=|>=|==|!=|<|>"
+    },
+    {
+      "name": "keyword.operator.arithmetic.lum",
+      "match": "\\+\\+|--|\\+=|-=|\\*=|/=|%=|\\*\\*|/%|[+*/%=-]"
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "name": "lumino-syntax",
+  "displayName": "Lumino Language",
+  "description": "Lumino syntax highlighting, basic completion, Run and debugging with an installed Lumino 2.6.2 engine.",
+  "version": "2.6.2",
+  "publisher": "jjcookielabs",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "lumino",
+        "aliases": [
+          "Lumino",
+          "lumino"
+        ],
+        "extensions": [
+          ".lmno"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./images/logo.png",
+          "dark": "./images/logo.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "lumino",
+        "scopeName": "source.lumino",
+        "path": "./syntaxes/lumino.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Lumino",
+      "properties": {
+        "lumino.executablePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Path to an independently installed Lumino executable with debugger support. Leave empty to resolve lumino from PATH."
+        }
+      }
+    },
+    "breakpoints": [
+      {
+        "language": "lumino"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "lumino",
+        "label": "Lumino",
+        "languages": [
+          "lumino"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Lumino source file to debug.",
+                "default": "${file}"
+              },
+              "cwd": {
+                "type": "string",
+                "description": "Optional working directory for the debugged program."
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "Pause before executing the first statement.",
+                "default": false
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "lumino",
+            "request": "launch",
+            "name": "Debug current Lumino file",
+            "program": "${file}",
+            "stopOnEntry": false
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "Lumino: Launch",
+            "description": "Debug the current .lmno file.",
+            "body": {
+              "type": "lumino",
+              "request": "launch",
+              "name": "Debug current Lumino file",
+              "program": "${file}",
+              "stopOnEntry": false
+            }
+          }
+        ]
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "lumino-files",
+        "label": "Lumino Files (.lmno)",
+        "path": "./images/lumino-icon-theme.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "lumino.runFile",
+        "title": "Run Lumino File",
+        "category": "Lumino",
+        "icon": "$(play)",
+        "enablement": "isWorkspaceTrusted && editorLangId == lumino && resourceScheme == file"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "lumino.runFile",
+          "when": "resourceLangId == lumino && resourceScheme == file && isWorkspaceTrusted",
+          "group": "navigation@1"
+        }
+      ]
+    }
+  },
+  "icon": "images/logo.png",
+  "categories": [
+    "Programming Languages",
+    "Debuggers"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:lumino",
+    "onDebugResolve:lumino",
+    "onDebug:lumino",
+    "onCommand:lumino.runFile"
+  ],
+  "keywords": [
+    "lumino",
+    "lmno",
+    "language",
+    "syntax",
+    "debugger"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JJCookieLabs-Group/LuminoLanguage.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JJCookieLabs-Group/LuminoLanguage/issues"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Syntax coloring and completion are available. Running and debugging require a trusted workspace.",
+      "restrictedConfigurations": [
+        "lumino.executablePath"
+      ]
+    },
+    "virtualWorkspaces": false
+  },
+  "preview": false
+}

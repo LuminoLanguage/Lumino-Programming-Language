@@ -1,0 +1,6 @@
+/build/
+/dist/
+/lumino-linux
+/__pycache__/
+**/__pycache__/
+*.o
